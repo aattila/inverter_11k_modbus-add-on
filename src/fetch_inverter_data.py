@@ -188,6 +188,9 @@ class Config:
     HA_DISCOVERY_PREFIX = get_env_value("HA_DISCOVERY_PREFIX", "homeassistant", str)
     INVERT_HA_DIS_CHARGE_MEASUREMENTS = get_env_value("INVERT_HA_DIS_CHARGE_MEASUREMENTS", True, bool)
 
+    # Diagnostics: dump all raw registers once after startup (see dump_registers_once)
+    DUMP_REGISTERS = get_env_value("DUMP_REGISTERS", False, bool)
+
     # Logging
     LOGGING_LEVEL = get_env_value("LOGGING_LEVEL", "info", str).upper()
 
@@ -304,6 +307,7 @@ class SolarInverter:
         self.last_status: Optional[InverterData] = None
         self.telemetry = Telemetry()
         self.register_map: Dict[int, int] = {}
+        self.dump_done = False
 
     def process_register(self, address, decimals=0, signed=False, note=""):
 
@@ -496,6 +500,36 @@ class SolarInverter:
             self.register_map |= {page_address + i: val for i, val in enumerate(values)}
 
 
+    def dump_registers_once(self) -> None:
+        """Log every raw register that was read, once per add-on start.
+
+        Diagnostic helper to identify unknown registers. Reads a few extra
+        pages beyond the ones used by get_telemetry. Pages that the inverter
+        rejects are skipped (read_modbus keeps whatever was read before).
+        """
+        if self.dump_done:
+            return
+        self.dump_done = True
+
+        for start in (0, 472, 724):
+            self.read_modbus(start_address=start, pages=1)
+
+        addresses = sorted(self.register_map)
+        logger.info("REGISTER DUMP BEGIN (address: raw unsigned value, 10 per line)")
+        for i in range(0, len(addresses), 10):
+            chunk = addresses[i:i + 10]
+            # Only group consecutive addresses on one line
+            line = []
+            for a in chunk:
+                if line and a != prev + 1:
+                    logger.info("REG %s: %s", line[0][0], " ".join(str(v) for _, v in line))
+                    line = []
+                line.append((a, self.register_map[a]))
+                prev = a
+            if line:
+                logger.info("REG %s: %s", line[0][0], " ".join(str(v) for _, v in line))
+        logger.info("REGISTER DUMP END (%s registers)", len(addresses))
+
     def read_serial_data(self) -> Tuple[Optional[InverterData], bool]:
 
         logger.info("Inverter %s: Requesting data...", self.modbus_id)
@@ -515,6 +549,9 @@ class SolarInverter:
 
             self.read_modbus(start_address=100, pages=3)
             self.read_modbus(start_address=600, pages=1)
+
+            if Config.DUMP_REGISTERS:
+                self.dump_registers_once()
 
             # Request telemetry data
             telemetry_feedback = self.get_telemetry()

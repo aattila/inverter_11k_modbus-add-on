@@ -31,6 +31,7 @@ options:
   ha_discovery_prefix: "homeassistant"
   invert_ha_dis_charge_measurements: false
   logging_level: "info"
+  dump_registers: false
 schema:
   modbus_remote_ip: "str?"
   modbus_remote_port: "int?"
@@ -42,3 +43,4 @@ schema:
   ha_discovery_prefix: "str"
   invert_ha_dis_charge_measurements: "bool"
   logging_level: "list(info|error|debug)"
+  dump_registers: "bool"
