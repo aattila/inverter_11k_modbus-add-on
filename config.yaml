@@ -1,6 +1,6 @@
 name: "Inverter 11k Modbus Add-on"
 description: "Read Inverter data via Modbus and publish it to HA via MQTT"
-version: "1.0.0-beta2"
+version: "1.0.0-beta4"
 slug: "inverter_11k_modbus_add-on"
 init: false
 arch:
@@ -43,4 +43,4 @@ schema:
   ha_discovery_prefix: "str"
   invert_ha_dis_charge_measurements: "bool"
   logging_level: "list(info|error|debug)"
-  dump_registers: "bool"
+  dump_registers: "bool?"
