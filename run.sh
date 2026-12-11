@@ -13,6 +13,7 @@ export ENABLE_HA_DISCOVERY_CONFIG=$(bashio::config 'enable_ha_discovery')
 export INVERT_HA_DIS_CHARGE_MEASUREMENTS=$(bashio::config 'invert_ha_dis_charge_measurements')
 export HA_DISCOVERY_PREFIX=$(bashio::config 'ha_discovery_prefix')
 export LOGGING_LEVEL=$(bashio::config 'logging_level')
+export DUMP_REGISTERS=$(bashio::config 'dump_registers')
 export MQTT_TOPIC=$(bashio::config 'mqtt_topic')
 
 if bashio::services.available "mqtt"; then
