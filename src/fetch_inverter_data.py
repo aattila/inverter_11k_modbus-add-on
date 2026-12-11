@@ -373,9 +373,11 @@ class SolarInverter:
         # L2 Output Status
         self.telemetry.l2_voltage = self.process_register(384, decimals = 1, signed = False, note="L2 AC Voltage")
         self.telemetry.l2_current = self.process_register(385, decimals = 1, signed = False, note="L2 Current in A")
-        self.telemetry.l2_apparent_power = self.process_register(386, decimals = 0, signed = True,  note="L2 Power in VA")
-        self.telemetry.l2_power = self.process_register(387, decimals = 0, signed = True,  note="L2 Power in W")
-        self.telemetry.l2_load = self.process_register(388, decimals = 0, signed = False, note="L2 Load in W")
+        # 386 is the active power (W, signed) and 387 the apparent power (VA):
+        # verified against V*I on the real device (L2 225.1 V * 0.1 A = 22 VA = register 387).
+        self.telemetry.l2_power = self.process_register(386, decimals = 0, signed = True,  note="L2 Power in W")
+        self.telemetry.l2_apparent_power = self.process_register(387, decimals = 0, signed = True,  note="L2 Power in VA")
+        self.telemetry.l2_load = self.process_register(388, decimals = 0, signed = False, note="L2 Load in %")
 
         feedback.update({
             "l2_voltage": self.telemetry.l2_voltage,

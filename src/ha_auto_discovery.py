@@ -33,14 +33,16 @@ TELEMETRY_SENSOR_TEMPLATES: List[Dict[str, Any]] = [
         "name": "Battery Voltage",
         "value_template_key": "battery_voltage",
         "device_class": "voltage",
+        "state_class": "measurement",
         "unit_of_measurement": "V",
         "suggested_display_precision": 1,
-        "icon": "flash-triangle-outline"
+        "icon": "mdi:flash-triangle-outline"
     },
     {
         "name": "Battery Current",
         "value_template_key": "battery_current",
         "device_class": "current",
+        "state_class": "measurement",
         "unit_of_measurement": "A",
         "suggested_display_precision": 1,
         "icon": "mdi:current-ac"
@@ -49,6 +51,7 @@ TELEMETRY_SENSOR_TEMPLATES: List[Dict[str, Any]] = [
         "name": "Battery Power",
         "value_template_key": "battery_power",
         "device_class": "power",
+        "state_class": "measurement",
         "unit_of_measurement": "W",
         "suggested_display_precision": 0,
         "icon": "mdi:flash-outline"
@@ -57,6 +60,7 @@ TELEMETRY_SENSOR_TEMPLATES: List[Dict[str, Any]] = [
         "name": "Battery State of Charge",
         "value_template_key": "battery_soc",
         "device_class": "battery",
+        "state_class": "measurement",
         "unit_of_measurement": "%",
         "suggested_display_precision": 0,
         "icon": "mdi:battery-charging-50"
@@ -127,7 +131,6 @@ TELEMETRY_SENSOR_TEMPLATES: List[Dict[str, Any]] = [
     {
         "name": "L1 Load",
         "value_template_key": "l1_load",
-        "device_class": "battery",
         "state_class": "measurement",
         "unit_of_measurement": "%",
         "suggested_display_precision": 0,
@@ -172,7 +175,6 @@ TELEMETRY_SENSOR_TEMPLATES: List[Dict[str, Any]] = [
     {
         "name": "L2 Load",
         "value_template_key": "l2_load",
-        "device_class": "battery",
         "state_class": "measurement",
         "unit_of_measurement": "%",
         "suggested_display_precision": 0,
@@ -190,7 +192,6 @@ TELEMETRY_SENSOR_TEMPLATES: List[Dict[str, Any]] = [
     {
         "name": "Total Output Load",
         "value_template_key": "total_output_load",
-        "device_class": "battery",
         "state_class": "measurement",
         "unit_of_measurement": "%",
         "suggested_display_precision": 0,
