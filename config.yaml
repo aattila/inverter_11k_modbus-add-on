@@ -1,6 +1,6 @@
 name: "Inverter 11k Modbus Add-on"
 description: "Read Inverter data via Modbus and publish it to HA via MQTT"
-version: "1.0.0-beta1"
+version: "1.0.0-beta2"
 slug: "inverter_11k_modbus_add-on"
 init: false
 arch:
