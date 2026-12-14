@@ -408,17 +408,14 @@ class AutoDiscoveryConfig:
     # -------------------------------------------------------------------------
 
     def _add_device_info(self, entity: Dict[str, Any], modbus_id: int) -> None:
-        if modbus_id not in self._device_info_published:
-            entity["dev"] = {**DEVICE_BASE_CONFIG}
-            entity["dev"]["name"] = f"Inverter-{modbus_id}"
-            entity["dev"]["ids"] = f"Inverter_{modbus_id}"
-            if modbus_id > 0:
-                entity["dev"]["via_device"] = "inverter_0"
-            self._device_info_published.add(modbus_id)
-        else:
-            entity["dev"] = {"ids": f"inverter_{modbus_id}"}
-            if modbus_id > 0:
-                entity["dev"]["via_device"] = "inverter_0"
+        # Every entity must carry the SAME device identifier (HA compares them
+        # case-sensitively) and the full device info, otherwise HA creates a
+        # second device for the first published entity.
+        entity["dev"] = {**DEVICE_BASE_CONFIG}
+        entity["dev"]["name"] = f"Inverter-{modbus_id}"
+        entity["dev"]["ids"] = f"inverter_{modbus_id}"
+        if modbus_id > 0:
+            entity["dev"]["via_device"] = "inverter_0"
 
     def _build_availability(self, modbus_id: int) -> List[Dict[str, str]]:
         return [
